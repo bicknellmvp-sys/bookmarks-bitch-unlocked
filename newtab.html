@@ -44,6 +44,8 @@
     <!-- Cloud Sync Manager -->
     <script defer src="sync.js"></script>
     <link rel="stylesheet" href="newtab.css">
+    <link rel="stylesheet" href="newtab-modes.css">
+    <script defer src="newtab-modes.js"></script>
 
     <style>
       /* [UNLOCKED] Always hide auth / paywall / onboarding / trial UI */
@@ -197,6 +199,8 @@
             <span data-i18n="pageMenu.delete">Delete</span>
         </div>
     </div>
+
+    <nav class="board-category-nav" id="boardCategoryNav" aria-label="Bookmark categories" hidden></nav>
 
     <!-- Main container with 4 columns for board layout -->
     <div class="container">
@@ -472,6 +476,44 @@
                     data-i18n="review.submitRating">Submit rating</button>
             </div>
         </div>
+    </div>
+
+    <!-- Page modes: keep view choices together instead of scattering controls around the workspace. -->
+    <div class="page-mode-control" id="pageModeControl">
+        <button type="button" class="page-mode-trigger" id="pageModeTrigger" aria-haspopup="true"
+            aria-expanded="false" aria-controls="pageModeMenu">Toggle Page <span aria-hidden="true">⌄</span></button>
+        <div class="page-mode-menu" id="pageModeMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-page-mode="normal" aria-checked="true">Normal View</button>
+            <button type="button" role="menuitemradio" data-page-mode="focus" aria-checked="false">Focus Mode (Cheat Sheet)</button>
+            <button type="button" role="menuitemradio" data-page-mode="alternate" aria-checked="false">Alternate View (Second Page)</button>
+            <div class="page-mode-divider" role="separator"></div>
+            <button type="button" role="menuitem" data-page-action="customize">Customization</button>
+        </div>
+    </div>
+
+    <section class="focus-workspace" id="focusWorkspace" aria-label="Focus mode" hidden>
+        <div class="focus-sheet" id="focusSheet">
+            <span class="focus-sheet-kicker">FOCUS MODE</span>
+            <h1 id="focusSheetTitle">A clear mind, one thing at a time.</h1>
+            <p id="focusSheetCopy">Choose a focus sheet to make this space yours.</p>
+        </div>
+    </section>
+    <div class="focus-controls" id="focusControls">
+        <button type="button" id="switchFocusSheet">▧ <span>Switch Cheat Sheet</span></button>
+        <button type="button" id="overlayNormalView" aria-pressed="false">◫ <span>Overlay Normal View</span></button>
+    </div>
+    <div class="focus-picker-backdrop" id="focusPickerBackdrop" hidden>
+        <section class="focus-picker" role="dialog" aria-modal="true" aria-labelledby="focusPickerTitle">
+            <button class="focus-picker-close" id="closeFocusPicker" type="button" aria-label="Close">×</button>
+            <span class="focus-sheet-kicker">YOUR FOCUS SPACE</span>
+            <h2 id="focusPickerTitle">Choose a cheat sheet</h2>
+            <p>Pick a quiet backdrop for this session. Your bookmarks stay right where you left them.</p>
+            <div class="focus-sheet-options">
+                <button type="button" data-sheet="deep-work"><span class="sheet-swatch sheet-swatch-blue"></span><strong>Deep Work</strong><small>One thing at a time</small></button>
+                <button type="button" data-sheet="daily-plan"><span class="sheet-swatch sheet-swatch-amber"></span><strong>Daily Plan</strong><small>Make room for what matters</small></button>
+                <button type="button" data-sheet="reset"><span class="sheet-swatch sheet-swatch-green"></span><strong>Weekly Reset</strong><small>Pause, reflect, begin again</small></button>
+            </div>
+        </section>
     </div>
 
     <div class="floating-controls-rail" id="floatingControlsRail" aria-label="Workspace controls"
